@@ -142,6 +142,8 @@ export async function POST(req: Request) {
       return new Response(
         JSON.stringify({
           error: "The chat has answered enough questions for today. Please try again tomorrow.",
+          // Lets the page drop its "Try again" button: retrying cannot succeed today.
+          code: "daily_limit",
         }),
         { status: 503 }
       );

@@ -18,6 +18,7 @@ const config: Config = {
         muted: "#5B636B",
         "page-bg": "#f5f7fa",
         line: "#dfe5ec",
+        control: "#8A939C",
       },
       fontFamily: {
         sans: ["-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "'Helvetica Neue'", "Arial", "sans-serif"],

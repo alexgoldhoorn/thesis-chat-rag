@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Banner and menu copied from alex.goldhoorn.net (navigation.js NAV_ITEMS and
 // style/style.css header/nav), so the chat reads as a page of the site. Keep
@@ -17,35 +17,61 @@ const NAV_ITEMS = [
   { label: "About", href: "/about/" },
 ];
 
+// The site's pages put their own name under the banner title; this one is the
+// chat, named as in the page heading.
+export const PAGE_NAME = "Chat with my Research";
+
 // `compact` drops the banner once the conversation starts, as on the site,
 // where scrolling leaves only the sticky menu in view.
 export function SiteBanner({ compact }: { compact: boolean }) {
   if (compact) return null;
   return (
-    <header className="shrink-0 bg-gradient-to-br from-primary to-primary-dark text-white text-center shadow-[0_4px_6px_rgba(0,0,0,0.1)] pt-8 pb-6 md:pt-16 md:pb-12">
+    <header className="shrink-0 bg-gradient-to-br from-primary to-primary-dark text-white text-center shadow-[0_4px_6px_rgba(0,0,0,0.1)] pt-8 pb-6 md:pt-16 md:pb-12 [&_:focus-visible]:outline-white">
       <div className="mx-auto max-w-[1000px] px-5">
         <p className="text-[2rem] md:text-5xl font-bold tracking-[-1px] leading-tight mb-2">
           <a href={SITE_URL} className="text-white no-underline">
             Alex Goldhoorn
           </a>
         </p>
-        <p className="text-base md:text-xl font-light text-white">Research Chat</p>
+        <p className="text-base md:text-xl font-light text-white">{PAGE_NAME}</p>
       </div>
     </header>
   );
 }
 
+// Below md the links fold behind a hamburger; folded, they are `inert`, so
+// Tab and screen readers skip them instead of landing on invisible links.
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [wide, setWide] = useState(true);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <nav className="relative z-10 shrink-0 bg-white shadow-[0_2px_4px_rgba(0,0,0,0.1)]">
-      <div className="mx-auto flex max-w-[1000px] items-center justify-between md:justify-center px-4 md:px-5">
+    <nav aria-label="Site" className="relative z-10 shrink-0 bg-white shadow-[0_2px_4px_rgba(0,0,0,0.1)]">
+      <div className="mx-auto flex max-w-[1000px] items-center justify-between md:justify-center px-2 md:px-5">
         <button
           type="button"
           aria-label="Toggle navigation"
           aria-expanded={open}
+          aria-controls="site-links"
           onClick={() => setOpen((o) => !o)}
-          className="flex md:hidden flex-col gap-1 p-2 my-1.5 cursor-pointer"
+          className="flex md:hidden h-11 w-11 flex-col items-center justify-center gap-1 cursor-pointer"
         >
           {[0, 1, 2].map((i) => (
             <span
@@ -59,6 +85,8 @@ export function SiteNav() {
           ))}
         </button>
         <div
+          id="site-links"
+          inert={!wide && !open}
           className={`absolute md:static top-full inset-x-0 flex flex-col md:flex-row bg-white overflow-hidden md:overflow-visible shadow-[0_4px_6px_rgba(0,0,0,0.1)] md:shadow-none transition-[max-height] duration-300 motion-reduce:transition-none ${
             open ? "max-h-[400px]" : "max-h-0 md:max-h-none"
           }`}

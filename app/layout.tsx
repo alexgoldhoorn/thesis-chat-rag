@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Chat with my Research - Alex Goldhoorn",
   description:
-    "Ask questions about Alex Goldhoorn's PhD thesis and academic publications on robotics and multi-robot systems.",
+    "Ask questions about Alex Goldhoorn's PhD thesis, robotics papers and articles on LLMs and software, answered from the documents with source links.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#2170CD",
 };
 
 export default function RootLayout({

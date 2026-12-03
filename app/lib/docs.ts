@@ -1,5 +1,6 @@
 import { pool } from "@/app/lib/db";
 import { docUrl, slugOf, type DocInfo } from "@/app/lib/focus";
+import { decodeTex } from "@/app/lib/library";
 
 // The ingested documents, one per source file. The corpus only changes on
 // re-ingestion, so the list is cached in memory; a restart clears it.
@@ -22,7 +23,7 @@ async function loadDocs(): Promise<IngestedDoc[]> {
     .map(({ metadata: meta }) => ({
       slug: slugOf(meta.source!),
       source: meta.source!,
-      title: meta.title || meta.source!,
+      title: decodeTex(meta.title || meta.source!),
       year: meta.year || "n.d.",
       type: meta.type || "Document",
       url: docUrl(meta),

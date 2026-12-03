@@ -18,6 +18,7 @@ import {
   SLUG_PATTERN,
 } from "@/app/lib/focus";
 import { MAX_LOOKUPS, RESEARCH_PROMPT, researchTools } from "@/app/lib/research-tools";
+import { decodeTex } from "@/app/lib/library";
 
 // Must match the model and dimension used in scripts/ingest.py and db/init.sh.
 const EMBEDDING_MODEL = "gemini-embedding-001";
@@ -193,7 +194,7 @@ export async function POST(req: Request) {
         const meta = doc.metadata || {};
 
         // A. Extract fields
-        const title = meta.title || "Unknown Title";
+        const title = decodeTex(meta.title || "Unknown Title");
         const year = meta.year || "n.d.";
         const type = meta.type || "Document";
 

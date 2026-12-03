@@ -9,6 +9,7 @@ RAG chat application for querying a PhD thesis and academic papers. Next.js 16 f
 ```
 app/page.tsx          → Reads ?doc= / ?q= and renders the chat
 app/chat.tsx          → Chat UI (React client component), focus chip
+app/site-chrome.tsx   → Banner + menu copied from alex.goldhoorn.net (see Conventions)
 app/api/chat/route.ts → RAG endpoint: embed query → vector search → stream LLM response
 app/api/docs/route.ts → Ingested document list (slugs for ?doc= links)
 app/lib/              → db pool, cached document list, pure focus helpers (+ Vitest tests)
@@ -53,6 +54,8 @@ Required in `.env`:
 
 ## Conventions
 
+- **Site look is a copy of alex.goldhoorn.net:** `app/site-chrome.tsx` `NAV_ITEMS` mirrors the site's `navigation.js`, and the `tailwind.config.ts` colours mirror `:root` in its `style/style.css` (`~/repos/agoldhoorn.com`). Change them together: a menu or colour change on the site means updating these files and redeploying.
+- **Deploy:** merge to `main`, then `cd ~/dockers/thesis-chat-rag && docker compose build app && docker compose up -d --no-deps app` (the image builds from this checkout; the db container is untouched)
 - TypeScript strict mode
 - Path alias: `@/*` maps to project root
 - Tailwind CSS for styling

@@ -7,11 +7,10 @@ import remarkGfm from "remark-gfm";
 import { useEffect, useRef, useState } from "react";
 import { SLUG_PATTERN, type DocInfo } from "@/app/lib/focus";
 import { groupDocs } from "@/app/lib/library";
+import { SiteBanner, SiteNav } from "@/app/site-chrome";
 
 // Mirrors the route's limit; the route still enforces it.
 const MAX_QUESTION_CHARS = 1000;
-
-const SITE_URL = "https://alex.goldhoorn.net";
 
 const GENERAL_SUGGESTIONS = [
   "What is the main contribution of the PhD thesis?",
@@ -173,52 +172,22 @@ export default function Chat({
   }
 
   return (
-    <div className="flex flex-col w-full max-w-[1000px] mx-auto h-dvh px-4 py-4 sm:px-5 sm:py-6">
-      {/* Header: full introduction until the conversation starts, then one line */}
-      <header
-        className={`bg-gradient-to-br from-primary to-primary-dark text-white rounded-xl shadow-md ${
-          started ? "mb-3 px-4 py-2.5 sm:px-5" : "mb-5 p-5 sm:p-6"
-        }`}
-      >
-        {started ? (
-          <div className="flex items-center gap-3">
-            <h1 className="text-base sm:text-lg font-bold tracking-tight truncate">
-              Chat with my Research
-            </h1>
-            <a
-              href={SITE_URL}
-              className="hidden sm:inline text-sm text-white underline underline-offset-2 decoration-white/60 hover:decoration-white"
-            >
-              alex.goldhoorn.net
-            </a>
-            <button
-              type="button"
-              onClick={startOver}
-              className="ml-auto shrink-0 rounded-lg border border-white/70 px-3 py-1.5 text-sm font-medium text-white hover:bg-white hover:text-primary-dark transition-colors cursor-pointer"
-            >
-              New chat
-            </button>
-          </div>
-        ) : (
-          <>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Chat with my Research
-            </h1>
-            <p className="mt-2 max-w-[65ch] text-sm sm:text-base leading-relaxed text-white">
-              Ask about my PhD thesis on robots that search for and track
-              people, my papers on robot navigation and planning, and my
-              articles on LLMs and software. Answers come from the documents
-              themselves, with links to the sources.
-            </p>
-            <a
-              href={SITE_URL}
-              className="inline-block mt-3 text-sm font-medium text-white underline underline-offset-2 decoration-white/60 hover:decoration-white"
-            >
-              alex.goldhoorn.net
-            </a>
-          </>
-        )}
-      </header>
+    <div className="flex flex-col h-dvh">
+      <SiteBanner compact={started} />
+      <SiteNav />
+      <div className="flex flex-col flex-1 min-h-0 w-full max-w-[1000px] mx-auto px-4 pt-4 pb-3 sm:px-5 sm:pt-6">
+      {started && (
+        <div className="mb-3 flex items-center gap-3">
+          <h1 className="text-lg font-semibold text-primary">Chat with my Research</h1>
+          <button
+            type="button"
+            onClick={startOver}
+            className="ml-auto shrink-0 rounded-lg border border-primary px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer"
+          >
+            New chat
+          </button>
+        </div>
+      )}
 
       {/* Document focus */}
       {focusedDoc && (
@@ -273,7 +242,18 @@ export default function Chat({
         className="flex-1 overflow-y-auto mb-3 space-y-4 pr-1"
       >
         {!started && (
-          <div className="space-y-5 pt-2">
+          <div className="space-y-5">
+            <section className="rounded-xl bg-white p-6 sm:p-10 shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
+              <h1 className="text-2xl sm:text-[1.75rem] font-semibold text-primary mb-3 sm:mb-6">
+                Chat with my Research
+              </h1>
+              <p className="max-w-[65ch] text-base sm:text-[1.05rem] leading-[1.7]">
+                Ask about my PhD thesis on robots that search for and track
+                people, my papers on robot navigation and planning, and my
+                articles on LLMs and software. Answers come from the documents
+                themselves, with links to the sources.
+              </p>
+            </section>
             <section aria-labelledby="try-asking">
               <h2 id="try-asking" className="text-sm font-semibold text-muted mb-2">
                 Try asking
@@ -293,7 +273,7 @@ export default function Chat({
             </section>
 
             {library && library.length > 0 && (
-              <details className="group rounded-xl border border-line bg-white">
+              <details className="group rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-text-dark [&::-webkit-details-marker]:hidden">
                   What&rsquo;s in the library ({library.length} documents)
                   <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -462,6 +442,7 @@ export default function Chat({
         Answers are generated from the documents and can be wrong; follow the
         source links to check.
       </p>
+      </div>
     </div>
   );
 }

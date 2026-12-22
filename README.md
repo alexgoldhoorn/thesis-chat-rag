@@ -5,7 +5,7 @@ A RAG (Retrieval-Augmented Generation) chat app that lets users ask questions ab
 ## Tech Stack
 
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, AI SDK 7
-- **AI:** Claude Opus 5.5 via `@ai-sdk/anthropic` (LLM, configurable with `CHAT_MODEL`), Google `gemini-embedding-001` at 768 dimensions (embeddings)
+- **AI:** Claude Opus 5.6 via `@ai-sdk/anthropic` (LLM, configurable with `CHAT_MODEL`), Google `gemini-embedding-001` at 768 dimensions (embeddings)
 - **Database:** PostgreSQL 17 + pgvector (768-dim cosine similarity), self-hosted with Docker
 - **Ingestion:** Python scripts for PDF parsing, chunking, and embedding
 
@@ -33,7 +33,7 @@ cp .env.example .env
 | `DATABASE_URL` | Next.js (vector search) | Read-only `chat_ro` role, see Database |
 | `INGEST_DATABASE_URL` | Python ingestion only | `ingest` role (write access) |
 | `ANTHROPIC_API_KEY` | AI SDK (LLM answers) | [Claude Console](https://platform.claude.com/settings/keys) |
-| `CHAT_MODEL` (optional) | Claude model id, default `claude-opus-5-5` | e.g. `claude-sonnet-5-5`, `claude-haiku-5-5` |
+| `CHAT_MODEL` (optional) | Claude model id, default `claude-opus-5-6` | e.g. `claude-sonnet-5-6`, `claude-haiku-5-5` |
 | `DAILY_ANSWER_LIMIT` (optional) | Max answers per day across all visitors, default 200 | Spend backstop for the public route |
 | `ARXIV_SEARCH` (optional) | `off` disables the arXiv search tool | On by default |
 | `SEMANTIC_SCHOLAR` (optional) | `off` disables the Semantic Scholar tools | On by default |

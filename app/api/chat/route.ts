@@ -23,7 +23,7 @@ import { decodeTex } from "@/app/lib/library";
 // Must match the model and dimension used in scripts/ingest.py and db/init.sh.
 const EMBEDDING_MODEL = "gemini-embedding-001";
 const EMBEDDING_DIMENSIONS = 768;
-const CHAT_MODEL = process.env.CHAT_MODEL || "claude-opus-5-5";
+const CHAT_MODEL = process.env.CHAT_MODEL || "claude-opus-5-6";
 
 export const maxDuration = 60;
 

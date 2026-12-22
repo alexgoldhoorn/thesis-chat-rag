@@ -24,7 +24,7 @@ Dockerfile            → Standalone production image
 ## Key Technical Details
 
 - **Embeddings:** Google `gemini-embedding-001` with `outputDimensionality` 768 (`@ai-sdk/google` in the route, `google-genai` in ingestion; keep both in sync)
-- **LLM:** Claude via `@ai-sdk/anthropic`, model from `CHAT_MODEL` (default `claude-opus-5-5`), effort `low`, `fallbacks: "default"`
+- **LLM:** Claude via `@ai-sdk/anthropic`, model from `CHAT_MODEL` (default `claude-opus-5-6`), effort `low`, `fallbacks: "default"`
 - **Vector search:** Postgres `match_documents(embedding, threshold, count, filter_source)` via `pg` (read-only `chat_ro` role) with cosine similarity, threshold 0.1, top 5 results. Always call the four-argument form.
 - **Document focus:** `?doc=<slug>` (slug = `metadata.source` minus extension). Focused: 6 chunks from that source + 3 general; unknown slug → 400. Spec: `docs/superpowers/specs/2026-10-26-document-focus-design.md`
 - **Research tools:** `app/lib/research-tools.ts` — `arxiv_search` (`arxiv.ts`) and `scholar_paper`/`scholar_links`/`scholar_search` (`scholar.ts`, Semantic Scholar). Max 3 lookups per answer (per-request counter + `toolChoice: "none"` on the last step), global request spacing + 1 h cache (`external.ts`). Keyless Semantic Scholar: title/id lookups and citations work, keyword search is usually 429. `ARXIV_SEARCH=off` / `SEMANTIC_SCHOLAR=off` disable a source
